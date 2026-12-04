@@ -723,6 +723,12 @@ int s2n_client_hello_send(struct s2n_connection *conn)
 {
     POSIX_ENSURE_REF(conn);
 
+    /* Let the application set a cached session and kx hint. This must happen before
+     * anything below reads them: the session id, the session ticket and PSK
+     * extensions, early data, and the key share extension.
+     */
+    POSIX_GUARD_RESULT(s2n_client_cache_on_client_hello(conn));
+
     const struct s2n_security_policy *security_policy = NULL;
     POSIX_GUARD(s2n_connection_get_security_policy(conn, &security_policy));
 
