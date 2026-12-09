@@ -3,6 +3,8 @@
 
 #[cfg(feature = "unstable-cert_authorities")]
 use crate::cert_authorities::CertificateRequestCallback;
+#[cfg(feature = "unstable-client_session_store")]
+use crate::client_session_store::SessionCacheStore;
 #[cfg(feature = "unstable-events")]
 use crate::events::{EventSubscriber, HandshakeEvent};
 #[cfg(feature = "unstable-renegotiate")]
@@ -1267,6 +1269,8 @@ pub(crate) struct Context {
     pub(crate) cert_validation_callback: Option<Box<dyn CertValidationCallback>>,
     #[cfg(feature = "unstable-events")]
     pub(crate) event_subscriber: Option<Box<dyn crate::events::EventSubscriber>>,
+    #[cfg(feature = "unstable-client_session_store")]
+    pub(crate) session_cache_store: Option<std::sync::Arc<dyn SessionCacheStore>>,
 }
 
 impl Default for Context {
@@ -1295,6 +1299,8 @@ impl Default for Context {
             cert_validation_callback: None,
             #[cfg(feature = "unstable-events")]
             event_subscriber: None,
+            #[cfg(feature = "unstable-client_session_store")]
+            session_cache_store: None,
         }
     }
 }
